@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gru-Gru Ekspres – liścik-niespodzianka dostarczony gołębiem (projekt edukacyjny)</title>
+  <meta name="description" content="Twój odręczny liścik dostarczony bliskiej osobie w Warszawie przez gołębia pocztowego – na parapet, o godzinie ustalonej z Tobą. Fikcyjna usługa, projekt edukacyjny: formularz niczego nie wysyła.">
+  <!-- Strona demonstracyjna: nie chcemy, żeby fikcyjna usługa trafiła do wyszukiwarek -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7cc6f2">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    // 0) Flaga JS (animacje "reveal" działają tylko z JS; bez JS treść jest od razu widoczna)
+    document.documentElement.classList.add('js');
+
+    // 1) Zgody: Cookiebot (CMP) – podłączany na spotkaniu 3 wg instrukcji
+    //    (szablon Cookiebot w GTM, wyzwalacz Consent Initialization, albo skrypt uc.js tutaj, PRZED GTM).
+    //    Domyślne stany Consent Mode ustawia Cookiebot – nie dublujemy ich w kodzie strony.
+  </script>
+
+  <!-- 2) Google Tag Manager – ZAMIEŃ GTM-XXXXXXX na identyfikator swojego kontenera (2 miejsca: tu i w <noscript> niżej) -->
+  <script>
+    (function(w,d,s,l,i){if(!i||i.indexOf('XXXX')>-1)return;w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <!-- Wspólne definicje SVG (gradient szyi gołębia) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <linearGradient id="gg-irid" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2fb589"/>
+        <stop offset=".5" stop-color="#5aa9a0"/>
+        <stop offset="1" stop-color="#8b5bd1"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="demo-bar" role="note">
+    <strong>Projekt edukacyjny – demonstracja.</strong>
+    Gru-Gru Ekspres to usługa fikcyjna, a formularz niczego nie wysyła.
+    <a href="#informacje">O stronie i pomiarze</a>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <img src="assets/favicon.svg" alt="" width="40" height="40">
+        <span>Gru-Gru <em>Ekspres</em></span>
+      </a>
+      <nav aria-label="Główna nawigacja">
+        <ul class="nav-list">
+          <li><a href="#jak-to-dziala">Jak to działa</a></li>
+          <li><a href="#oferta">Oferta</a></li>
+          <li><a href="#dobrostan">Dobrostan</a></li>
+          <li><a href="#pytania">Pytania</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-small" href="#formularz" id="cta-naglowek" data-cta-location="naglowek">Zaplanuj<span class="hide-sm"> niespodziankę</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true">
+        <span class="cloud cloud--1"></span>
+        <span class="cloud cloud--2"></span>
+        <span class="cloud cloud--3"></span>
+        <span class="flyer flyer--1" data-flyer="letter"></span>
+        <span class="flyer flyer--2" data-flyer></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Liścik-niespodzianka • Warszawa</p>
+          <h1 id="hero-title">Wiadomość, której <span class="hl">nie da się przewinąć.</span></h1>
+          <p class="lead">
+            Twój odręczny liścik przyniesie bliskiej osobie <strong>gołąb pocztowy</strong> – prosto na parapet,
+            o godzinie ustalonej z Tobą. Ty piszesz, Gustaw doręcza.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-big btn-nudge" href="#formularz" id="cta-hero" data-cta-location="hero">
+              Zaplanuj niespodziankę <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="link-secondary" href="#jak-to-dziala">Jak to działa?</a>
+          </div>
+          <ul class="facts" aria-label="Najważniejsze warunki">
+            <li><span aria-hidden="true">💌</span> od 49 zł</li>
+            <li><span aria-hidden="true">📍</span> tylko Warszawa</li>
+            <li><span aria-hidden="true">🗓️</span> zamów min. 2 dni wcześniej</li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <p class="bubble" id="bubble" aria-live="polite">Gru gru! Jestem Gustaw. Jeden z wielu.</p>
+          <button class="mascot" type="button" aria-label="Pogłaszcz Gustawa – gołębia maskotkę" aria-describedby="bubble">
+            <svg class="pigeon-hero" viewBox="0 0 260 300" aria-hidden="true" focusable="false">
+              <ellipse cx="135" cy="294" rx="96" ry="6" fill="rgba(31,42,55,.18)"/>
+              <!-- wielka koperta, na której stoi Gustaw -->
+              <g class="box">
+                <rect x="45" y="222" width="180" height="68" rx="8" fill="#fffdf7" stroke="#1f2a37" stroke-width="3"/>
+                <path d="M47 226 L135 268 L223 226" fill="none" stroke="#1f2a37" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="194" y="232" width="20" height="24" rx="2" fill="#ffcf3f" stroke="#1f2a37" stroke-width="2"/>
+                <circle cx="135" cy="267" r="12" fill="#e4505c"/>
+                <path d="M135 274 C127 268 125 262 129.5 259.5 C132.5 258 135 260 135 262 C135 260 137.5 258 140.5 259.5 C145 262 143 268 135 274 Z" fill="#fff"/>
+              </g>
+              <g transform="translate(14 14)">
+                <g class="pg">
+                  <!-- nóżki -->
+                  <path d="M112 178 L110 204 M132 178 L134 204" stroke="#e46f78" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <path d="M100 205 H120 M124 205 H145" stroke="#e46f78" stroke-width="5" stroke-linecap="round"/>
+                  <!-- ogon -->
+                  <path d="M74 136 L18 160 L26 176 L84 160 Z" fill="#6f7884"/>
+                  <path d="M18 160 L26 176 L36 172 L28 156 Z" fill="#2f343b"/>
+                  <!-- tułów -->
+                  <path d="M62 140 C60 108 92 92 128 96 C164 100 182 126 174 154 C166 182 124 192 96 184 C74 178 63 162 62 140 Z" fill="#a7b1bd"/>
+                  <path d="M126 112 C160 114 178 134 172 156 C165 178 132 188 108 182 C132 166 138 136 126 112 Z" fill="#c5ccd5"/>
+                  <!-- skrzydło -->
+                  <g class="pg-wing">
+                    <path d="M76 128 C86 106 128 100 152 116 C154 138 124 158 86 156 C70 152 68 138 76 128 Z" fill="#8a95a3"/>
+                    <path d="M96 128 C108 126 120 130 130 138" stroke="#2f343b" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="M90 140 C102 138 114 142 124 150" stroke="#2f343b" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <!-- opalizująca szyja -->
+                  <path class="pg-neck" d="M126 104 C122 84 132 64 148 58 C164 54 174 68 172 88 C170 106 160 118 148 120 C136 121 128 114 126 104 Z" fill="url(#gg-irid)"/>
+                  <!-- torba kurierska z liścikiem -->
+                  <path d="M136 106 C142 120 148 132 150 144" stroke="#7a4a26" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <rect x="140" y="128" width="22" height="15" rx="2" fill="#fff" stroke="#1f2a37" stroke-width="2" transform="rotate(-10 151 135)"/>
+                  <rect x="132" y="140" width="40" height="30" rx="7" fill="#d98c45"/>
+                  <path d="M132 147 Q132 140 139 140 L165 140 Q172 140 172 147 Q152 160 132 147 Z" fill="#b8702f"/>
+                  <circle cx="152" cy="152" r="2.5" fill="#ffcf3f"/>
+                  <!-- głowa -->
+                  <g class="pg-head">
+                    <circle cx="156" cy="58" r="24" fill="#8f9aa7"/>
+                    <ellipse cx="150" cy="68" rx="5" ry="3" fill="#ff9aa2" opacity=".55"/>
+                    <g class="pg-eye">
+                      <circle cx="165" cy="56" r="7.5" fill="#f59a2e"/>
+                      <circle cx="166" cy="56" r="3.8" fill="#1b1b1b"/>
+                      <circle cx="167.5" cy="54.5" r="1.3" fill="#fff"/>
+                    </g>
+                    <path d="M177 62 Q190 64 199 70 Q188 74 176 72 Z" fill="#3b3f45"/>
+                    <ellipse cx="180" cy="61" rx="5" ry="3.2" fill="#eef0ee"/>
+                    <!-- czapka kuriera -->
+                    <path d="M134 44 C134 22 174 18 180 40 Z" fill="#ffcf3f"/>
+                    <path d="M168 40 L196 42 Q198 47 192 48 L170 46 Z" fill="#f2a900"/>
+                    <rect x="149" y="29" width="14" height="9" rx="1.5" fill="#fff"/>
+                    <path d="M149 30 L156 35 L163 30" stroke="#1f2a37" stroke-width="1.5" fill="none"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <svg class="rooftops" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path fill="#8fb6d0" d="M0 120 V82 L40 82 L90 50 L140 82 L210 82 L210 60 L280 60 L280 82 L350 82 L400 46 L450 82 L540 82 L540 64 L560 64 L560 82 L650 82 L700 42 L750 82 L830 82 L830 58 L910 58 L910 82 L980 82 L1030 48 L1080 82 L1160 82 L1160 62 L1178 62 L1178 82 L1250 82 L1300 50 L1350 82 L1440 82 V120 Z"/>
+        <path fill="#fff8ec" d="M0 120 V92 L60 92 L60 74 L80 74 L80 92 L140 92 L190 62 L240 92 L320 92 L320 70 L380 70 L380 92 L430 92 L480 58 L530 92 L600 92 L600 80 L612 80 L612 72 L626 72 L626 92 L700 92 L750 64 L800 92 L880 92 L880 74 L960 74 L960 92 L1010 92 L1060 54 L1110 92 L1180 92 L1180 78 L1194 78 L1194 92 L1260 92 L1310 66 L1360 92 L1440 92 V120 Z"/>
+      </svg>
+    </section>
+
+    <!-- ===== JAK TO DZIAŁA ===== -->
+    <section class="section how" id="jak-to-dziala" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Trzy kroki do niespodzianki</p>
+          <h2 id="how-title">Jak gołąb trafi do adresata?</h2>
+          <p class="section-intro">Gołębie pocztowe wracają do swojego domu – dlatego większość drogi Gustaw jedzie z opiekunem, a leci tylko ostatni kawałek.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <span class="step-icon" aria-hidden="true">📝</span>
+            <h3>Zgłaszasz niespodziankę</h3>
+            <p>Podajesz e-mail, datę i okazję. Potem ustalamy z Tobą godzinę i adres.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <span class="step-icon" aria-hidden="true">🚲</span>
+            <h3>Opiekun przyjeżdża rowerem</h3>
+            <p>Odbiera od Ciebie odręczny liścik i wiezie go razem z Gustawem w pobliże adresata.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <span class="step-icon" aria-hidden="true">🕊️</span>
+            <h3>Gustaw leci ostatni odcinek</h3>
+            <p>Ląduje z liścikiem na parapecie lub balkonie, a potem wraca do swojego gołębnika.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== OFERTA (sekcja mierzona: section_view) ===== -->
+    <section class="section offer" id="oferta" data-track-section="oferta" data-section-name="Oferta – Liścik na skrzydłach" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Oferta</p>
+          <h2 id="offer-title">Liścik na skrzydłach</h2>
+          <p class="section-intro">Jedna usługa, bez pakietów i gwiazdek: Twój liścik, nasz gołąb, ich zdziwienie.</p>
+        </div>
+
+        <div class="offer-grid">
+          <ul class="benefit-list">
+            <li class="benefit reveal">
+              <span class="benefit-icon" aria-hidden="true">✍️</span>
+              <div>
+                <h3>Twoje pismo, nie kolejne powiadomienie</h3>
+                <p>Odręczny liścik zamiast wiadomości, która zniknie pod następnymi.</p>
+              </div>
+            </li>
+            <li class="benefit reveal">
+              <span class="benefit-icon" aria-hidden="true">⏰</span>
+              <div>
+                <h3>Godzina ustalona z Tobą</h3>
+                <p>Po zgłoszeniu ustalamy porę dostawy, żeby niespodzianka trafiła w dobry moment.</p>
+              </div>
+            </li>
+            <li class="benefit reveal">
+              <span class="benefit-icon" aria-hidden="true">🚲</span>
+              <div>
+                <h3>Organizacja po naszej stronie</h3>
+                <p>Opiekun odbiera od Ciebie liścik i dowozi go rowerem razem z Gustawem.</p>
+              </div>
+            </li>
+          </ul>
+
+          <article class="plan plan--featured reveal" aria-labelledby="plan-title">
+            <span class="ribbon">Gruchanie gratis</span>
+            <span class="plan-emoji" aria-hidden="true">💌</span>
+            <h3 id="plan-title">Liścik na skrzydłach</h3>
+            <p class="price"><span class="from">od</span> 49 <span class="cur">zł</span></p>
+            <ul class="plan-list">
+              <li>Twój liścik lub kartka do 20&nbsp;g</li>
+              <li>Odbiór liściku spod Twojego adresu</li>
+              <li>Dostawa w Warszawie o ustalonej godzinie</li>
+              <li>Lot Gustawa na ostatnim odcinku</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#formularz" id="cta-oferta" data-cta-location="oferta">Zaplanuj niespodziankę</a>
+          </article>
+        </div>
+        <p class="offer-note">Cena i warunki są fikcyjne – to projekt edukacyjny, nie prawdziwa oferta.</p>
+      </div>
+    </section>
+
+    <!-- ===== DOBROSTAN (główna obiekcja) ===== -->
+    <section class="section welfare" id="dobrostan" aria-labelledby="welfare-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Dobrostan Gustawów</p>
+          <h2 id="welfare-title">Czy to nie krzywdzi ptaka?</h2>
+          <p class="section-intro">Gustawów jest wielu, więc żaden nie musi latać ponad siły. Resztę drogi jedzie z opiekunem na rowerze, w przewiewnym transporterze.</p>
+        </div>
+        <ul class="welfare-grid">
+          <li class="welfare-tile reveal">
+            <span class="welfare-big" aria-hidden="true">3×</span>
+            <h3>Maks. 3 loty dziennie</h3>
+            <p>Każdy Gustaw lata najwyżej trzy razy dziennie i tylko na ostatnim, krótkim odcinku.</p>
+          </li>
+          <li class="welfare-tile reveal">
+            <span class="welfare-big" aria-hidden="true">🌧️</span>
+            <h3>Zła pogoda = nie latamy</h3>
+            <p>Przy deszczu, mrozie, silnym wietrze i po zmroku Gustaw zostaje w domu. Wtedy ustalamy z Tobą nowy termin.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== PASEK CTA ===== -->
+    <section class="cta-band" aria-labelledby="band-title">
+      <span class="flyer flyer--band" data-flyer="letter" aria-hidden="true"></span>
+      <div class="container cta-band-inner">
+        <div>
+          <h2 id="band-title">Ty piszesz, Gustaw doręcza.</h2>
+          <p>Zgłoszenie zajmie Ci mniej niż minutę.</p>
+        </div>
+        <a class="btn btn-primary btn-big" href="#formularz" id="cta-pasek" data-cta-location="pasek_cta">Zaplanuj niespodziankę <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq" id="pytania" aria-labelledby="faq-title">
+      <div class="container faq-inner">
+        <div class="section-head">
+          <p class="eyebrow">Pytania i wątpliwości</p>
+          <h2 id="faq-title">Zanim zaufasz ptakowi</h2>
+        </div>
+        <details class="reveal">
+          <summary>Co jeśli w dniu niespodzianki pada?</summary>
+          <div class="faq-body"><p>Przy deszczu, mrozie, silnym wietrze i po zmroku nie latamy. Ustalimy z Tobą nowy termin – lepsza niespodzianka dzień później niż mokry Gustaw.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Ile wcześniej muszę zamówić?</summary>
+          <div class="faq-body"><p>Co najmniej 2 dni przed planowaną datą. Tyle potrzebujemy, żeby ustalić z Tobą godzinę, odebrać liścik i zaplanować trasę opiekuna.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Czy działacie poza Warszawą?</summary>
+          <div class="faq-body"><p>Nie – na razie tylko w Warszawie. Opiekunowie jeżdżą rowerami, a Gustawy znają tutejsze dachy.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Co mogę wysłać?</summary>
+          <div class="faq-body"><p>Odręczny liścik lub kartkę do 20 g. Gustaw nie zabierze prezentu ani paczki – to musi być lekkie.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Co się stanie z moimi danymi z formularza?</summary>
+          <div class="faq-body"><p>Nic – formularz jest demonstracyjny i dane nie opuszczają Twojej przeglądarki. Nie przekazujemy treści formularza (e-maila, daty, okazji) do narzędzi analitycznych ani nie umieszczamy ich w adresie strony.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Czy to prawdziwa usługa?</summary>
+          <div class="faq-body"><p>Nie. To projekt edukacyjny pokazujący budowę landing page’a i wdrożenie analityki. Żaden gołąb nie przyleci – ale bardzo by chciał.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== FORMULARZ (główny cel) ===== -->
+    <section class="section order" id="formularz" aria-labelledby="form-title">
+      <div class="container order-inner">
+        <div class="order-intro">
+          <p class="eyebrow">Zgłoszenie</p>
+          <h2 id="form-title" tabindex="-1">Zaplanuj niespodziankę</h2>
+          <p>Trzy pola i gotowe. W prawdziwej usłudze odezwalibyśmy się, żeby ustalić godzinę, adres i odbiór liściku.</p>
+          <ul class="promise">
+            <li><span aria-hidden="true">🔒</span> Dane nie opuszczają Twojej przeglądarki.</li>
+            <li><span aria-hidden="true">🧪</span> To demonstracja – nic nie zostanie zapisane ani wysłane.</li>
+            <li><span aria-hidden="true">✅</span> Po wysłaniu zobaczysz potwierdzenie.</li>
+          </ul>
+          <p class="hint">Do testów używaj wyłącznie danych fikcyjnych, np. <code>test@example.com</code>.</p>
+        </div>
+
+        <div class="form-card" data-clarity-mask="true">
+          <!-- Komunikat sukcesu: pokazywany raz na wyświetlenie strony, po poprawnej walidacji -->
+          <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+            <div class="success-sky" aria-hidden="true">
+              <span class="flyer flyer--success" data-flyer="letter"></span>
+              <span class="burst" id="burst"></span>
+            </div>
+            <p class="success-title" id="success-title">Demonstracja zakończona — dane nie zostały wysłane</p>
+            <p class="success-note">Gustaw macha skrzydłem na pożegnanie. W prawdziwej usłudze odezwalibyśmy się, żeby ustalić szczegóły.</p>
+          </div>
+
+          <form id="lead-form" class="order-form" novalidate method="post" action="#" aria-describedby="form-note">
+            <fieldset class="form-fields" id="form-fields">
+              <legend class="visually-hidden">Zgłoszenie niespodzianki</legend>
+
+              <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+                <h3>Gustaw nie może wystartować. Popraw proszę:</h3>
+                <ul id="error-list"></ul>
+              </div>
+
+              <p id="form-note" class="form-note">Wszystkie pola oznaczone <span class="req">*</span> są wymagane.</p>
+
+              <div class="field">
+                <label for="f-email">Adres e-mail <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(wymagane)</span></label>
+                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" aria-describedby="f-email-hint f-email-error">
+                <p class="field-hint" id="f-email-hint">Do ustalenia szczegółów. Do testów: test@example.com.</p>
+                <p class="field-error" id="f-email-error"></p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-date">Data niespodzianki <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(wymagane)</span></label>
+                  <input id="f-date" name="date" type="date" required aria-describedby="f-date-hint f-date-error">
+                  <p class="field-hint" id="f-date-hint">Najwcześniej za 2 dni.</p>
+                  <p class="field-error" id="f-date-error"></p>
+                </div>
+
+                <div class="field">
+                  <label for="f-occasion">Okazja <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(wymagane)</span></label>
+                  <select id="f-occasion" name="occasion" required aria-describedby="f-occasion-error">
+                    <option value="">— wybierz okazję —</option>
+                    <option value="urodziny">Urodziny</option>
+                    <option value="rocznica">Rocznica</option>
+                    <option value="przeprosiny">Przeprosiny</option>
+                    <option value="bez_okazji">Bez okazji</option>
+                    <option value="inna">Inna</option>
+                  </select>
+                  <p class="field-error" id="f-occasion-error"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <button class="btn btn-primary btn-big btn-block btn-submit" type="submit" id="submit-btn">
+              <span class="btn-label">Zaplanuj niespodziankę</span> <span class="arrow" aria-hidden="true">🕊️</span>
+            </button>
+            <p class="form-demo-note">Formularz demonstracyjny: nic nie jest wysyłane na serwer.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== STOPKA: informacje o demonstracji, pomiarze, zgodach i źródłach ===== -->
+  <footer class="site-footer" id="informacje">
+    <div class="container footer-grid">
+      <div>
+        <h2>O tej stronie</h2>
+        <p><strong>Projekt edukacyjny i demonstracja.</strong> Gru-Gru Ekspres to fikcyjna usługa przygotowana na potrzeby projektu „Landing page z AI i analityką”. Nie świadczymy usług i nie przyjmujemy zamówień. Formularz nie wysyła danych na żaden serwer.</p>
+        <p>Autorzy: <span class="placeholder">[Nazwisko 1]</span>, <span class="placeholder">[Nazwisko 2]</span></p>
+      </div>
+      <div>
+        <h2>Narzędzia pomiarowe</h2>
+        <ul class="tools">
+          <li><strong>Google Tag Manager</strong> – zarządza poniższymi narzędziami.</li>
+          <li><strong>Google Analytics 4</strong> – analityka (wymaga zgody „Analityka”).</li>
+          <li><strong>Microsoft Clarity</strong> – mapy kliknięć i nagrania sesji z maskowaniem (wymaga zgody „Analityka”).</li>
+          <li><strong>Meta Pixel</strong> – pomiar reklam i remarketing (wymaga zgody „Marketing”).</li>
+        </ul>
+        <p>Do narzędzi nie trafia treść formularza: e-mail, data ani okazja.</p>
+      </div>
+      <div>
+        <h2>Prywatność i zgody</h2>
+        <p>Zgodami zarządza Cookiebot. Możesz w każdej chwili zmienić lub wycofać zgody.</p>
+        <button type="button" class="btn btn-small btn-primary" data-open-consent>Ustawienia zgód</button>
+        <h3>Źródła grafik</h3>
+        <p>Ilustracje gołębia Gustawa, logo i elementy tła to własne grafiki SVG zapisane w kodzie strony, przygotowane z pomocą AI (Claude). Ikony w treści to systemowe emoji. Strona nie korzysta z zewnętrznych zdjęć ani fontów.</p>
+      </div>
+    </div>
+    <p class="footer-bottom container">© <span id="year">2026</span> Gru-Gru Ekspres · projekt edukacyjny · żaden gołąb nie ucierpiał przy tworzeniu tej strony</p>
+  </footer>
+</body>
+</html>

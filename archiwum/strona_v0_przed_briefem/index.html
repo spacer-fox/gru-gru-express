@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gru-Gru Ekspres – dostawa gołębiem pocztowym (projekt edukacyjny)</title>
+  <meta name="description" content="Fikcyjna usługa lokalnej dostawy listów i małych paczek gołębiem pocztowym. Zgłoś zainteresowanie przez formularz demonstracyjny – to projekt edukacyjny, nic nie zostanie wysłane.">
+  <!-- Strona demonstracyjna: nie chcemy, żeby fikcyjna usługa trafiła do wyszukiwarek -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7cc6f2">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    // 0) Flaga JS (animacje "reveal" działają tylko z JS; bez JS treść jest od razu widoczna)
+    document.documentElement.classList.add('js');
+
+    // 1) Google Consent Mode v2 – domyślnie WSZYSTKO odrzucone. Musi być PRZED kontenerem GTM.
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', true);
+
+    // 2) Powracający użytkownik: odtwarzamy zapisaną decyzję, zanim GTM się uruchomi.
+    (function () {
+      try {
+        var c = JSON.parse(localStorage.getItem('gg_consent_v1'));
+        if (c && typeof c.analytics === 'boolean') {
+          var g = function (b) { return b ? 'granted' : 'denied'; };
+          gtag('consent', 'update', {
+            analytics_storage: g(c.analytics),
+            ad_storage: g(c.marketing),
+            ad_user_data: g(c.marketing),
+            ad_personalization: g(c.marketing)
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- 3) Google Tag Manager – ZAMIEŃ GTM-XXXXXXX na identyfikator swojego kontenera (2 miejsca: tu i w <noscript> niżej) -->
+  <script>
+    (function(w,d,s,l,i){if(!i||i.indexOf('XXXX')>-1)return;w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <script src="js/consent.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <!-- Wspólne definicje SVG (gradient szyi gołębia) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <linearGradient id="gg-irid" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2fb589"/>
+        <stop offset=".5" stop-color="#5aa9a0"/>
+        <stop offset="1" stop-color="#8b5bd1"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ===== Baner zgód (wcześnie w DOM, żeby był blisko początku kolejności Tab) ===== -->
+  <div class="consent" id="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-desc" hidden>
+    <div class="consent-card">
+      <div class="consent-head">
+        <img src="assets/favicon.svg" alt="" width="44" height="44">
+        <h2 id="consent-title" tabindex="-1">Gustaw pyta o ciasteczka <span aria-hidden="true">🍪</span></h2>
+      </div>
+      <p id="consent-desc">
+        Za Twoją zgodą uruchomimy narzędzia <strong>analityczne</strong> (Google Analytics 4, Microsoft Clarity)
+        i <strong>marketingowe</strong> (Meta Pixel), zarządzane przez Google Tag Manager.
+        Bez zgody nie uruchamiamy danego narzędzia. Decyzję zmienisz w każdej chwili w stopce („Ustawienia zgód”).
+      </p>
+
+      <div class="consent-options" id="consent-options" hidden>
+        <fieldset>
+          <legend>Wybierz, na co się zgadzasz</legend>
+          <div class="toggle">
+            <input type="checkbox" id="c-necessary" checked disabled>
+            <label for="c-necessary"><strong>Niezbędne</strong> – zapamiętanie Twojej decyzji o zgodach (w pamięci przeglądarki). Zawsze włączone.</label>
+          </div>
+          <div class="toggle">
+            <input type="checkbox" id="c-analytics">
+            <label for="c-analytics"><strong>Analityka</strong> – Google Analytics 4 i Microsoft Clarity: statystyki odwiedzin, kliknięć i nagrania sesji z maskowaniem treści formularza.</label>
+          </div>
+          <div class="toggle">
+            <input type="checkbox" id="c-marketing">
+            <label for="c-marketing"><strong>Marketing</strong> – Meta Pixel: pomiar skuteczności reklam i remarketing (np. przypomnienie o ofercie na Facebooku/Instagramie).</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="consent-actions">
+        <button type="button" class="btn btn-consent" data-consent="reject">Odrzuć wszystkie</button>
+        <button type="button" class="btn btn-consent btn-ghost" data-consent="customize" aria-expanded="false" aria-controls="consent-options">Dostosuj</button>
+        <button type="button" class="btn btn-consent btn-ghost" data-consent="save" hidden>Zapisz wybór</button>
+        <button type="button" class="btn btn-consent btn-primary" data-consent="accept">Akceptuj wszystkie</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="demo-bar" role="note">
+    <strong>Projekt edukacyjny – demonstracja.</strong>
+    Gru-Gru Ekspres to usługa fikcyjna, a formularz niczego nie wysyła.
+    <a href="#informacje">O stronie i pomiarze</a>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <img src="assets/favicon.svg" alt="" width="40" height="40">
+        <span>Gru-Gru <em>Ekspres</em></span>
+      </a>
+      <nav aria-label="Główna nawigacja">
+        <ul class="nav-list">
+          <li><a href="#jak-to-dziala">Jak to działa</a></li>
+          <li><a href="#oferta">Pakiety</a></li>
+          <li><a href="#pytania">Pytania</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-small" href="#formularz" data-cta-id="header_zamow" data-cta-location="naglowek">Zamów gołębia</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true">
+        <span class="cloud cloud--1"></span>
+        <span class="cloud cloud--2"></span>
+        <span class="cloud cloud--3"></span>
+        <span class="flyer flyer--1" data-flyer="letter"></span>
+        <span class="flyer flyer--2" data-flyer></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Lokalna dostawa • drogą powietrzną</p>
+          <h1 id="hero-title">Paczka na skrzydłach. <span class="hl">Bez&nbsp;korków.</span></h1>
+          <p class="lead">
+            Gru-Gru Ekspres dostarcza listy i małe przesyłki po mieście <strong>gołębiem pocztowym</strong>.
+            Zgłaszasz przesyłkę, Gustaw ląduje na parapecie, odbiorca się uśmiecha.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-big btn-nudge" href="#formularz" data-cta-id="hero_zamow" data-cta-location="hero">
+              Zamów gołębia <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="link-secondary" href="#jak-to-dziala">Jak to działa?</a>
+          </div>
+          <ul class="hero-points">
+            <li>Odbiór z parapetu lub balkonu</li>
+            <li>Przesyłki do 200&nbsp;g</li>
+            <li>Gruchanie gratis</li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <p class="bubble" id="bubble" aria-live="polite">Gru gru! Jestem Gustaw.</p>
+          <button class="mascot" type="button" aria-label="Pogłaszcz Gustawa – gołębia maskotkę" aria-describedby="bubble">
+            <svg class="pigeon-hero" viewBox="0 0 260 300" aria-hidden="true" focusable="false">
+              <ellipse cx="135" cy="294" rx="96" ry="6" fill="rgba(31,42,55,.18)"/>
+              <!-- paczka, na której stoi Gustaw -->
+              <g class="box">
+                <rect x="50" y="222" width="170" height="70" rx="6" fill="#d9a066"/>
+                <rect x="50" y="222" width="170" height="14" rx="4" fill="#c48a4f"/>
+                <rect x="124" y="222" width="22" height="70" fill="#f2d39c"/>
+                <text x="87" y="268" text-anchor="middle" font-size="12.5" font-weight="900" fill="#7a4a26" letter-spacing="1">OKRUSZKI</text>
+                <text x="183" y="271" text-anchor="middle" font-size="22" font-weight="900" fill="#7a4a26">↑↑</text>
+              </g>
+              <g transform="translate(14 14)">
+                <g class="pg">
+                  <!-- nóżki -->
+                  <path d="M112 178 L110 204 M132 178 L134 204" stroke="#e46f78" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <path d="M100 205 H120 M124 205 H145" stroke="#e46f78" stroke-width="5" stroke-linecap="round"/>
+                  <!-- ogon -->
+                  <path d="M74 136 L18 160 L26 176 L84 160 Z" fill="#6f7884"/>
+                  <path d="M18 160 L26 176 L36 172 L28 156 Z" fill="#2f343b"/>
+                  <!-- tułów -->
+                  <path d="M62 140 C60 108 92 92 128 96 C164 100 182 126 174 154 C166 182 124 192 96 184 C74 178 63 162 62 140 Z" fill="#a7b1bd"/>
+                  <path d="M126 112 C160 114 178 134 172 156 C165 178 132 188 108 182 C132 166 138 136 126 112 Z" fill="#c5ccd5"/>
+                  <!-- skrzydło -->
+                  <g class="pg-wing">
+                    <path d="M76 128 C86 106 128 100 152 116 C154 138 124 158 86 156 C70 152 68 138 76 128 Z" fill="#8a95a3"/>
+                    <path d="M96 128 C108 126 120 130 130 138" stroke="#2f343b" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="M90 140 C102 138 114 142 124 150" stroke="#2f343b" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <!-- opalizująca szyja -->
+                  <path class="pg-neck" d="M126 104 C122 84 132 64 148 58 C164 54 174 68 172 88 C170 106 160 118 148 120 C136 121 128 114 126 104 Z" fill="url(#gg-irid)"/>
+                  <!-- torba kurierska -->
+                  <path d="M136 106 C142 120 148 132 150 144" stroke="#7a4a26" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <rect x="140" y="128" width="22" height="15" rx="2" fill="#fff" stroke="#1f2a37" stroke-width="2" transform="rotate(-10 151 135)"/>
+                  <rect x="132" y="140" width="40" height="30" rx="7" fill="#d98c45"/>
+                  <path d="M132 147 Q132 140 139 140 L165 140 Q172 140 172 147 Q152 160 132 147 Z" fill="#b8702f"/>
+                  <circle cx="152" cy="152" r="2.5" fill="#ffcf3f"/>
+                  <!-- głowa -->
+                  <g class="pg-head">
+                    <circle cx="156" cy="58" r="24" fill="#8f9aa7"/>
+                    <ellipse cx="150" cy="68" rx="5" ry="3" fill="#ff9aa2" opacity=".55"/>
+                    <g class="pg-eye">
+                      <circle cx="165" cy="56" r="7.5" fill="#f59a2e"/>
+                      <circle cx="166" cy="56" r="3.8" fill="#1b1b1b"/>
+                      <circle cx="167.5" cy="54.5" r="1.3" fill="#fff"/>
+                    </g>
+                    <path d="M177 62 Q190 64 199 70 Q188 74 176 72 Z" fill="#3b3f45"/>
+                    <ellipse cx="180" cy="61" rx="5" ry="3.2" fill="#eef0ee"/>
+                    <!-- czapka kuriera -->
+                    <path d="M134 44 C134 22 174 18 180 40 Z" fill="#ffcf3f"/>
+                    <path d="M168 40 L196 42 Q198 47 192 48 L170 46 Z" fill="#f2a900"/>
+                    <rect x="149" y="29" width="14" height="9" rx="1.5" fill="#fff"/>
+                    <path d="M149 30 L156 35 L163 30" stroke="#1f2a37" stroke-width="1.5" fill="none"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <svg class="rooftops" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path fill="#8fb6d0" d="M0 120 V82 L40 82 L90 50 L140 82 L210 82 L210 60 L280 60 L280 82 L350 82 L400 46 L450 82 L540 82 L540 64 L560 64 L560 82 L650 82 L700 42 L750 82 L830 82 L830 58 L910 58 L910 82 L980 82 L1030 48 L1080 82 L1160 82 L1160 62 L1178 62 L1178 82 L1250 82 L1300 50 L1350 82 L1440 82 V120 Z"/>
+        <path fill="#fff8ec" d="M0 120 V92 L60 92 L60 74 L80 74 L80 92 L140 92 L190 62 L240 92 L320 92 L320 70 L380 70 L380 92 L430 92 L480 58 L530 92 L600 92 L600 80 L612 80 L612 72 L626 72 L626 92 L700 92 L750 64 L800 92 L880 92 L880 74 L960 74 L960 92 L1010 92 L1060 54 L1110 92 L1180 92 L1180 78 L1194 78 L1194 92 L1260 92 L1310 66 L1360 92 L1440 92 V120 Z"/>
+      </svg>
+    </section>
+
+    <!-- ===== JAK TO DZIAŁA ===== -->
+    <section class="section how" id="jak-to-dziala" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Trzy kroki, zero korków</p>
+          <h2 id="how-title">Jak to działa?</h2>
+          <p class="section-intro">Bez aplikacji, bez kuriera w korku. Wystarczy parapet i odrobina zaufania do ptaków.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <span class="step-icon" aria-hidden="true">📝</span>
+            <h3>Zgłaszasz przesyłkę</h3>
+            <p>Wypełniasz krótki formularz: pakiet, miasto, kilka słów o przesyłce. Trwa to krócej niż dziobnięcie okruszka.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <span class="step-icon" aria-hidden="true">🪟</span>
+            <h3>Gustaw ląduje na parapecie</h3>
+            <p>Odbiera list lub paczuszkę prosto z okna albo balkonu i pakuje do wodoodpornej torby kurierskiej.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <span class="step-icon" aria-hidden="true">💌</span>
+            <h3>Odbiorca dostaje przesyłkę</h3>
+            <p>Lot nad dachami, lądowanie u odbiorcy i krótkie „gru gru” na pożegnanie. Gratis.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== OFERTA (sekcja mierzona: section_view) ===== -->
+    <section class="section offer" id="oferta" data-track-section="oferta" data-section-name="Oferta – pakiety dostaw" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Oferta</p>
+          <h2 id="offer-title">Wybierz rozmiar przesyłki</h2>
+          <p class="section-intro">Trzy pakiety – od liściku po małą paczkę. Wszystkie z odbiorem z parapetu i wodoodporną torbą.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan reveal" aria-labelledby="plan-okruszek">
+            <span class="plan-emoji" aria-hidden="true">✉️</span>
+            <h3 id="plan-okruszek">Okruszek</h3>
+            <p class="plan-desc">Liściki, kartki, zaproszenia.</p>
+            <p class="price"><span class="from">od</span> 9 <span class="cur">zł</span></p>
+            <ul class="plan-list">
+              <li>Przesyłki do 20&nbsp;g</li>
+              <li>Dostawa w ciągu dnia</li>
+              <li>Gruchanie: 1×</li>
+            </ul>
+            <a class="btn btn-block" href="#formularz" data-cta-id="oferta_okruszek" data-cta-location="oferta" data-package="okruszek">Wybieram Okruszek</a>
+          </article>
+
+          <article class="plan plan--featured reveal" aria-labelledby="plan-bulka">
+            <span class="ribbon">Ulubiony pakiet Gustawa</span>
+            <span class="plan-emoji" aria-hidden="true">📦</span>
+            <h3 id="plan-bulka">Bułeczka</h3>
+            <p class="plan-desc">Klucze, drobiazgi, mały prezent.</p>
+            <p class="price"><span class="from">od</span> 19 <span class="cur">zł</span></p>
+            <ul class="plan-list">
+              <li>Przesyłki do 100&nbsp;g</li>
+              <li>Dostawa w 2 godziny</li>
+              <li>Wodoodporna koperta</li>
+              <li>Gruchanie: 3×</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#formularz" data-cta-id="oferta_bulka" data-cta-location="oferta" data-package="bulka">Wybieram Bułeczkę</a>
+          </article>
+
+          <article class="plan reveal" aria-labelledby="plan-bagietka">
+            <span class="plan-emoji" aria-hidden="true">🥖</span>
+            <h3 id="plan-bagietka">Bagietka Ekspres</h3>
+            <p class="plan-desc">Gdy liczy się każda minuta.</p>
+            <p class="price"><span class="from">od</span> 39 <span class="cur">zł</span></p>
+            <ul class="plan-list">
+              <li>Przesyłki do 200&nbsp;g</li>
+              <li>Dwa gołębie w formacji</li>
+              <li>Lot priorytetowy (omijamy wróble)</li>
+              <li>Gruchanie: bez limitu</li>
+            </ul>
+            <a class="btn btn-block" href="#formularz" data-cta-id="oferta_bagietka" data-cta-location="oferta" data-package="bagietka">Wybieram Bagietkę</a>
+          </article>
+        </div>
+        <p class="offer-note">Ceny i warunki są fikcyjne – to projekt edukacyjny, nie prawdziwa oferta.</p>
+      </div>
+    </section>
+
+    <!-- ===== KORZYŚCI ===== -->
+    <section class="section benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Dlaczego gołąb?</p>
+          <h2 id="benefits-title">Kurier, który nie stoi w korku</h2>
+        </div>
+        <ul class="benefit-grid">
+          <li class="benefit reveal">
+            <span class="benefit-icon" aria-hidden="true">🚦</span>
+            <h3>Ponad korkami</h3>
+            <p>Gustaw lata nad ulicami, więc czerwone światło go nie dotyczy.</p>
+          </li>
+          <li class="benefit reveal">
+            <span class="benefit-icon" aria-hidden="true">🌱</span>
+            <h3>Napęd na ziarno</h3>
+            <p>Bez silnika i bez spalin. Tankowanie: garść słonecznika.</p>
+          </li>
+          <li class="benefit reveal">
+            <span class="benefit-icon" aria-hidden="true">🏘️</span>
+            <h3>Lokalny jak mało kto</h3>
+            <p>Gołębie pocztowe słyną z orientacji w terenie, a Gustaw zna każdy dach w okolicy.</p>
+          </li>
+          <li class="benefit reveal">
+            <span class="benefit-icon" aria-hidden="true">💬</span>
+            <h3>Z charakterem</h3>
+            <p>Każda dostawa kończy się gruchaniem. Twoja przesyłka zostanie zapamiętana.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== PASEK CTA ===== -->
+    <section class="cta-band" aria-labelledby="band-title">
+      <span class="flyer flyer--band" data-flyer="letter" aria-hidden="true"></span>
+      <div class="container cta-band-inner">
+        <div>
+          <h2 id="band-title">Gustaw już rozgrzewa skrzydła.</h2>
+          <p>Zostaw zgłoszenie – zajmie Ci to mniej niż minutę.</p>
+        </div>
+        <a class="btn btn-primary btn-big" href="#formularz" data-cta-id="pasek_zamow" data-cta-location="pasek_cta">Zamów gołębia <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ===== OBIEKCJE / FAQ ===== -->
+    <section class="section faq" id="pytania" aria-labelledby="faq-title">
+      <div class="container faq-inner">
+        <div class="section-head">
+          <p class="eyebrow">Pytania i wątpliwości</p>
+          <h2 id="faq-title">Zanim zaufasz ptakowi</h2>
+        </div>
+        <details class="reveal">
+          <summary>A jeśli gołąb zgubi drogę?</summary>
+          <div class="faq-body"><p>Gołębie pocztowe od wieków słyną z tego, że trafiają do celu. W naszej (fikcyjnej) usłudze latają tylko na krótkich, lokalnych trasach, które znają na pamięć.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Czy przesyłka przetrwa deszcz?</summary>
+          <div class="faq-body"><p>Tak – każda przesyłka trafia do wodoodpornej torby kurierskiej. Przy ulewie Gustaw przeczekuje pod najbliższym gzymsem.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Czy gołąb zje moje ciastka?</summary>
+          <div class="faq-body"><p>Przesyłki spożywcze pakujemy podwójnie i plombujemy. Gustaw podpisał zobowiązanie (łapką), że dziobie wyłącznie własne okruszki.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Ile to kosztuje?</summary>
+          <div class="faq-body"><p>Pakiety zaczynają się od 9 zł za liścik do 20 g. Wszystkie ceny na tej stronie są fikcyjne.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Co się stanie z moimi danymi z formularza?</summary>
+          <div class="faq-body"><p>Nic – formularz jest demonstracyjny i dane nie opuszczają Twojej przeglądarki. Nie przekazujemy treści formularza (imienia, e-maila, miasta, wiadomości) do narzędzi analitycznych ani nie umieszczamy ich w adresie strony.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>Czy to prawdziwa usługa?</summary>
+          <div class="faq-body"><p>Nie. To projekt edukacyjny pokazujący budowę landing page’a i wdrożenie analityki. Żaden gołąb nie przyleci – ale bardzo by chciał.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== FORMULARZ (główny cel) ===== -->
+    <section class="section order" id="formularz" aria-labelledby="form-title">
+      <div class="container order-inner">
+        <div class="order-intro">
+          <p class="eyebrow">Zgłoszenie zainteresowania</p>
+          <h2 id="form-title" tabindex="-1">Zamów gołębia</h2>
+          <p>Zostaw zgłoszenie, a w prawdziwym świecie odezwalibyśmy się z wyceną i terminem lotu.</p>
+          <ul class="promise">
+            <li><span aria-hidden="true">🔒</span> Dane nie opuszczają Twojej przeglądarki.</li>
+            <li><span aria-hidden="true">🧪</span> To demonstracja – nic nie zostanie zapisane ani wysłane.</li>
+            <li><span aria-hidden="true">✅</span> Po wysłaniu zobaczysz potwierdzenie.</li>
+          </ul>
+          <p class="hint">Do testów używaj wyłącznie danych fikcyjnych, np. <code>test@example.com</code>.</p>
+        </div>
+
+        <div class="form-card" data-clarity-mask="true">
+          <form id="order-form" class="order-form" novalidate method="post" action="#" aria-describedby="form-note">
+            <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+              <h3>Gustaw nie może wystartować. Popraw proszę:</h3>
+              <ul id="error-list"></ul>
+            </div>
+
+            <p id="form-note" class="form-note">Pola oznaczone <span class="req">*</span> są wymagane.</p>
+
+            <div class="field">
+              <label for="f-name">Imię <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="given-name" required maxlength="50" aria-describedby="f-name-hint f-name-error">
+              <p class="field-hint" id="f-name-hint">Żeby Gustaw wiedział, do kogo gruchać.</p>
+              <p class="field-error" id="f-name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-email">Adres e-mail <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" aria-describedby="f-email-hint f-email-error">
+              <p class="field-hint" id="f-email-hint">Tu wysłalibyśmy potwierdzenie, np. test@example.com.</p>
+              <p class="field-error" id="f-email-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-city">Miasto lub dzielnica odbioru <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-city" name="city" type="text" autocomplete="address-level2" required maxlength="60" aria-describedby="f-city-hint f-city-error">
+              <p class="field-hint" id="f-city-hint">Skąd Gustaw ma odebrać przesyłkę.</p>
+              <p class="field-error" id="f-city-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-package">Pakiet <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-package" name="package" required aria-describedby="f-package-error">
+                <option value="">— wybierz pakiet —</option>
+                <option value="okruszek">Okruszek – do 20 g (od 9 zł)</option>
+                <option value="bulka">Bułeczka – do 100 g (od 19 zł)</option>
+                <option value="bagietka">Bagietka Ekspres – do 200 g (od 39 zł)</option>
+              </select>
+              <p class="field-error" id="f-package-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-message">Co wysyłasz? <span class="optional">(opcjonalnie)</span></label>
+              <textarea id="f-message" name="message" rows="3" maxlength="300" aria-describedby="f-message-hint f-message-error"></textarea>
+              <div class="field-meta">
+                <p class="field-hint" id="f-message-hint">Maksymalnie 300 znaków.</p>
+                <span class="counter" id="f-message-counter" aria-hidden="true">0 / 300</span>
+              </div>
+              <p class="field-error" id="f-message-error"></p>
+            </div>
+
+            <div class="field field--check">
+              <div class="check">
+                <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-error">
+                <label for="f-consent">Rozumiem, że to formularz demonstracyjny i żaden gołąb nie przyleci. <span class="req" aria-hidden="true">*</span></label>
+              </div>
+              <p class="field-error" id="f-consent-error"></p>
+            </div>
+
+            <button class="btn btn-primary btn-big btn-block btn-submit" type="submit" id="submit-btn">
+              <span class="btn-label">Wyślij gołębia</span> <span class="arrow" aria-hidden="true">🕊️</span>
+            </button>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <div class="success-sky" aria-hidden="true">
+              <span class="flyer flyer--success" data-flyer="letter"></span>
+              <span class="burst" id="burst"></span>
+            </div>
+            <h3 id="success-title" tabindex="-1">Gołąb wystartował! <span aria-hidden="true">🎉</span></h3>
+            <p>Dziękujemy za zgłoszenie. W prawdziwej usłudze Gustaw właśnie zakładałby czapkę.</p>
+            <p class="stamp">Demonstracja: żadne dane nie zostały wysłane ani zapisane.</p>
+            <button type="button" class="btn" id="again-btn">Wyślij kolejne zgłoszenie</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== STOPKA: informacje o demonstracji, pomiarze, zgodach i źródłach ===== -->
+  <footer class="site-footer" id="informacje">
+    <div class="container footer-grid">
+      <div>
+        <h2>O tej stronie</h2>
+        <p><strong>Projekt edukacyjny i demonstracja.</strong> Gru-Gru Ekspres to fikcyjna usługa przygotowana na potrzeby projektu „Landing page z AI i analityką”. Nie świadczymy usług i nie przyjmujemy zamówień. Formularz nie wysyła danych na żaden serwer.</p>
+        <p>Autorzy: <span class="placeholder">[Nazwisko 1]</span>, <span class="placeholder">[Nazwisko 2]</span></p>
+      </div>
+      <div>
+        <h2>Narzędzia pomiarowe</h2>
+        <ul class="tools">
+          <li><strong>Google Tag Manager</strong> – zarządza poniższymi narzędziami.</li>
+          <li><strong>Google Analytics 4</strong> – analityka (wymaga zgody „Analityka”).</li>
+          <li><strong>Microsoft Clarity</strong> – mapy kliknięć i nagrania sesji z maskowaniem (wymaga zgody „Analityka”).</li>
+          <li><strong>Meta Pixel</strong> – pomiar reklam i remarketing (wymaga zgody „Marketing”).</li>
+        </ul>
+        <p>Do narzędzi nie trafia treść formularza: imię, e-mail, miasto ani wiadomość.</p>
+      </div>
+      <div>
+        <h2>Prywatność i zgody</h2>
+        <p>Możesz w każdej chwili zmienić lub wycofać zgody.</p>
+        <button type="button" class="btn btn-small btn-primary" data-open-consent>Ustawienia zgód</button>
+        <h3>Źródła grafik</h3>
+        <p>Ilustracje gołębia Gustawa, logo i elementy tła to własne grafiki SVG zapisane w kodzie strony, przygotowane z pomocą AI (Claude). Ikony w treści to systemowe emoji. Strona nie korzysta z zewnętrznych zdjęć ani fontów.</p>
+      </div>
+    </div>
+    <p class="footer-bottom container">© <span id="year">2026</span> Gru-Gru Ekspres · projekt edukacyjny · żaden gołąb nie ucierpiał przy tworzeniu tej strony</p>
+  </footer>
+</body>
+</html>
