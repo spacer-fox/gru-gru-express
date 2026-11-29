@@ -237,7 +237,7 @@ page_view  ──▶  form_start  ──▶  generate_lead
 
 **Przygotowanie do spotkania 2:**
 - Materiały graficzne i źródła: ilustracje własne (SVG w kodzie, przygotowane z pomocą AI), emoji systemowe – zapisane w stopce strony.
-- Hosting: [uzupełnić – np. GitHub Pages / Netlify]
+- Hosting: Vercel (plan Hobby), wdrożenie z prywatnego repozytorium GitHub, katalog główny `strona/`
 - Role na start: budująca – [osoba], sprawdzająca – [osoba]
 - Makieta v1 zachowana jako wersja początkowa (`makieta/makieta_v1.*`).
 - Pierwsza wersja strony (`archiwum/strona_v0_przed_briefem/`) powstała przed briefem; wersja przebudowana wg briefu v2 i makiety v1 jest w `archiwum/strona_v1_po_spotkaniu1/`.
@@ -328,7 +328,7 @@ Wersja sprzed poprawki: `archiwum/…` lub commit w Git.
 
 ### 7. Publikacja
 
-**Adres HTTPS:** [uzupełnić] · **Hosting:** [uzupełnić] · sprawdzone w drugiej przeglądarce: [ ]
+**Adres HTTPS:** [uzupełnić] · **Hosting:** Vercel (Hobby, z prywatnego repozytorium GitHub) · sprawdzone w drugiej przeglądarce: [ ]
 
 ### Podsumowanie spotkania 2
 

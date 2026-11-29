@@ -16,6 +16,9 @@ archiwum/           – poprzednie wersje strony (v0 sprzed briefu, v1 po spotka
 ```
 
 Podgląd lokalny: `cd strona && python3 -m http.server 8000` → http://localhost:8000 (albo Live Server w VS Code).
+
+Publikacja: Vercel (plan Hobby) z prywatnego repozytorium GitHub – każdy push do `main` wdraża stronę. Ustawienia projektu: Root Directory `strona`, Framework Preset „Other”, bez polecenia build. Adres produkcyjny: [uzupełnić].
+
 Podgląd sygnałów: dodaj `?debug=1` do adresu albo wpisz `window.dataLayer` w konsoli.
 
 ## Do uzupełnienia
